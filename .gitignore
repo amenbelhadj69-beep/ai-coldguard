@@ -1,0 +1,11 @@
+secrets.h
+.pio/
+.vscode/
+__pycache__/
+*.pt
+*.tflite
+.env
+**/google-services.json
+**/GoogleService-Info.plist
+**/firebase_options.dart
+**/android/local.properties

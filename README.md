@@ -24,3 +24,19 @@ A prototype for monitoring cold storage and checking in refrigerated products.
 ## Tech
 
 IoT, ESP32, Raspberry Pi, MQTT, FastAPI, SQLite, computer vision, Flutter.
+
+## What is in this repository
+
+| Folder | Content |
+|---|---|
+| `app/` | Flutter app (dashboard, products, recognition, history, status) |
+| `firmware/` | ESP32 firmware (PlatformIO): DHT22 readings over MQTT, alert LEDs |
+| `recognition_experiments/` | Python scripts used to prepare datasets and try recognition models (CLIP, EfficientDet, Gemini) |
+
+The FastAPI backend that runs on the Raspberry Pi is not included yet. Datasets and model weights are left out because of their size.
+
+## Running it
+
+**Firmware:** copy `firmware/src/secrets.example.h` to `firmware/src/secrets.h`, fill in your Wi-Fi details, set `MQTT_SERVER` in `main.cpp`, then run `pio run -t upload`.
+
+**App:** set `baseUrl` (in `lib/main.dart` and the files in `lib/screens/`) to your backend address, then run `flutter pub get` and `flutter run` inside `app/`.
